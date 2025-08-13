@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #e9f2fb;
+    }
+
+    .form-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-title {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 2rem;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Título fora do container -->
+  <div class="header-title">
+    <h1>Buscar</h1>
+    <h5>Resultado da busca</h5>
+  </div>
+
+
+  <!-- Formulário centralizado -->
+  <div class="container d-flex justify-content-center align-items-center">
+    <div class="col-md-6 form-container">
+      <form method="post" action="buscaPost">
+        <div class="mb-3">
+          <label for="termoBusca" class="form-label">Buscar</label>
+          <input type="text" class="form-control form-control-sm" id="termoBusca" name="termoBusca" required>
+        </div>
+        <!-- <div class="mb-3">
+          <label for="name" class="form-label">Nome</label>
+          <input type="text" class="form-control form-control-sm" id="name" name="name" required>
+        </div> -->
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="text-center mt-4" th:if="${resultadoBusca}">
+    <h5>O valor da busca é: <span th:text="${resultadoBusca}"></span></h5>
+  </div>
+
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
